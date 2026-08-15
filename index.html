@@ -1,181 +1,253 @@
-<html lang="fr"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>توقعات نتائج المباريات باستخدام الذكاء الاصطناعي</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-      .console-box {
-        font-family: monospace;
-        background-color: #1a1a1a;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 0 20px #00ff88;
-        color: #00ff88;
-        height: 250px;
-        overflow-y: auto;
-      }
-      .loading-screen {
-        font-family: monospace;
-        background: #000;
-        color: #00ff88;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        flex-direction: column;
-        z-index: 50;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-      }
-      .hidden-screen {
-        display: none;
-      }
-      .disabled-btn {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-      .game-btn {
-        transition: all 0.3s ease;
-      }
-    </style>
-  </head>
-  <body class="bg-gray-900 text-white font-sans">
-    <div id="loading" class="loading-screen hidden-screen">
-      <p>جاري التحميل... يرجى الانتظار قليلاً.</p>
-    </div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>توقعات الذكاء الاصطناعي – اربح مع 1xBet العراق</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Console style – kept for aesthetic */
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ccff;
+      color: #00ccff;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ccff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen {
+      display: none !important;
+    }
+    .disabled-btn {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .game-btn {
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-decoration: none;
+    }
+    .game-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    /* العراق accent – green & red */
+    .iraq-accent {
+      border-right: 4px solid #ce1126;
+    }
+    .iraq-flag-accent {
+      border-left: 4px solid #007a3d;
+    }
+    .game-btn.disabled-btn {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .game-btn.disabled-btn:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    /* rtl adjust */
+    .game-btn span:first-child {
+      order: 0;
+    }
+    .game-btn span:last-child {
+      order: 1;
+    }
+    .ghana-accent {
+      border-right: 4px solid #ce1126;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans antialiased">
 
-    <div id="mainContent" class="">
-      <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
-        <h1 class="text-xl font-bold text-green-400">
-          توقعات الذكاء الاصطناعي من 1xbet
-        </h1>
-        <nav class="space-x-4">
-          <a href="#how" class="hover:text-green-400">كيف يعمل</a>
-          <a href="#games" class="hover:text-green-400">الألعاب</a>
-          <a href="#start" class="hover:text-green-400">البدء</a>
-        </nav>
-      </header>
+  <!-- شاشة التحميل -->
+  <div id="loading" class="loading-screen">
+    <p class="text-xl">⚡ تحميل محرك الذكاء الاصطناعي...</p>
+    <p class="text-sm text-blue-300 mt-2">يرجى الانتظار لحظة.</p>
+  </div>
 
-      <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-        <h2 class="text-3xl md:text-5xl font-bold mb-6">
-          اربح أموالاً حقيقية بفضل توقعاتنا للألعاب التي تعتمد على الذكاء الاصطناعي
+  <!-- المحتوى الرئيسي -->
+  <div id="mainContent" class="hidden-screen">
+
+    <!-- الرأس -->
+    <header class="w-full bg-gray-800 p-4 flex flex-wrap justify-between items-center border-b border-blue-500">
+      <h1 class="text-xl font-bold text-blue-400 flex items-center gap-2">
+        <span>🤖 المتنبئ بالذكاء الاصطناعي</span>
+        <span class="text-sm bg-blue-700 text-white px-2 py-0.5 rounded-full">العراق</span>
+      </h1>
+      <nav class="space-x-4 text-sm md:text-base rtl:space-x-reverse">
+        <a href="#how" class="hover:text-blue-400 transition">كيف يعمل</a>
+        <a href="#games" class="hover:text-blue-400 transition">الألعاب</a>
+        <a href="#start" class="hover:text-blue-400 transition">ابدأ الآن</a>
+      </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center py-12">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">
+          اربح أموالاً حقيقية مع توقعات <span class="text-blue-400">الذكاء الاصطناعي</span> للألعاب
         </h2>
-        <p class="max-w-xl mb-8 text-gray-300">
-          انضم إلى آلاف اللاعبين الكونغوليين الذين يستخدمون الذكاء الاصطناعي الخاص بنا
-          للفوز في الألعاب الشهيرة. دقة تصل إلى 96٪، وتوقعات في
-          الوقت الفعلي، وسحب سريع للأرباح!
+        <p class="text-lg md:text-xl text-gray-300 mb-8">
+          انضم إلى آلاف اللاعبين العراقيين الذين يستخدمون الذكاء الاصطناعي للفوز على 1xBet. 
+          <span class="text-blue-300 font-semibold">دقة 96%</span>، توقعات فورية، وسحوبات سريعة.
         </p>
 
-        <button id="startButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition">
-          ابدأ الآن
-
+        <!-- زر البداية -->
+        <button id="startButton" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-xl text-lg transition shadow-lg shadow-blue-500/30">
+          🚀 ابدأ الآن
         </button>
 
-        <!-- Section de saisie -->
-        <div id="idInputSection" class="hidden mt-6 max-w-sm w-full">
-          <input id="betIdInput" type="text" inputmode="numeric" pattern="\d*" placeholder="رقم تعريفك في 1xbet" class="w-full p-3 rounded-lg border border-gray-600 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-green-400">
-          <button id="submitIdBtn" class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg">
-            إرسال المعرّف
+        <!-- حقل إدخال الرقم (مخفي في البداية) -->
+        <div id="idInputSection" class="hidden mt-8 max-w-sm w-full mx-auto">
+          <input id="betIdInput" type="text" inputmode="numeric" pattern="\d*" placeholder="رقمك في 1xBet (6 أرقام على الأقل)" 
+                 class="w-full p-3 rounded-lg border border-gray-600 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-400 text-right">
+          <button id="submitIdBtn" class="mt-4 w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition">
+            تأكيد الرقم
           </button>
-          <p id="inputError" class="hidden mt-2 text-red-500 text-sm">
-            يرجى إدخال رقم تعريف 1xBet صالح (6 أرقام على الأقل).
+          <p id="inputError" class="hidden mt-2 text-red-400 text-sm">
+            ⚠️ الرجاء إدخال رقم 1xBet صحيح (6 أرقام على الأقل).
           </p>
         </div>
 
-        <div id="gameButtonsSection" class="hidden mt-8 w-full max-w-md">
-          <h3 class="text-xl font-semibold mb-4">اختر لعبتك</h3>
+        <!-- أزرار الألعاب (تظهر بعد التحقق) -->
+        <div id="gameButtonsSection" class="hidden mt-10 w-full max-w-md mx-auto">
+          <h3 class="text-2xl font-semibold mb-4 text-blue-300">🎮 اختر لعبتك</h3>
           <div class="grid grid-cols-1 gap-4">
-            <a href="https://aviator-my-rhack.vercel.app/" class="game-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات لعبة Aviator
+            <!-- Aviator -->
+            <a href="https://aviator-my-rhack.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="game-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg">
+              <span>✈️ توقعات الطيار</span>
+              <span class="text-sm bg-blue-800 px-2 py-0.5 rounded-full">مباشر</span>
             </a>
-            <a href="https://mines-my-rhack.vercel.app/" class="game-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات «مينز»
+            
+            <!-- Mines -->
+            <a href="https://mines-my-rhack.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="game-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg">
+              <span>💣 متنبئ الألغام</span>
+              <span class="text-sm bg-purple-800 px-2 py-0.5 rounded-full">رائج</span>
             </a>
-            <button disabled="" class="game-btn disabled-btn bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات ركلات الترجيح
+            
+            <!-- Penalty (معطل) -->
+            <button disabled class="game-btn disabled-btn bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">
+              <span>⚽ ركلات الجزاء</span>
+              <span class="text-sm bg-gray-700 px-2 py-0.5 rounded-full">قريباً</span>
             </button>
           </div>
-          <p class="mt-4 text-gray-400 text-sm">
-            ستصبح توقعات ركلات الترجيح متاحة قريبًا لجميع اللاعبين
- 
+          <p class="mt-4 text-gray-400 text-sm border-t border-gray-700 pt-3">
+            ⏳ توقعات ركلات الجزاء ستكون متاحة لجميع اللاعبين الأسبوع القادم.
           </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="how" class="py-16 bg-gray-800 px-4">
-        <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-8 text-center">كيف يعمل</h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                1. أدخل رقم هويتك
-              </h3>
-              <p>أدخل رقم حسابك في 1xBet الكونغو للبدء.</p>
-            </div>
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                2. اختر لعبة
-              </h3>
-              <p>
-                اختر من بين ألعاب التنبؤ المتاحة
-              </p>
-            </div>
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                3. احصل على التوقعات
-              </h3>
-              <p>
-                احصل على تنبؤات مدعومة بالذكاء الاصطناعي بدقة تبلغ 96%.
-              </p>
-            </div>
+    <!-- كيف يعمل -->
+    <section id="how" class="py-16 bg-gray-800 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold mb-10 text-center text-blue-400">⚡ كيف يعمل</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-gray-700 p-6 rounded-lg shadow-lg iraq-accent">
+            <h3 class="text-xl font-semibold mb-3 text-blue-300">١. أدخل رقمك</h3>
+            <p class="text-gray-300">اكتب رقم حسابك في 1xBet العراق لتفعيل الوصول إلى الذكاء الاصطناعي.</p>
+          </div>
+          <div class="bg-gray-700 p-6 rounded-lg shadow-lg iraq-accent">
+            <h3 class="text-xl font-semibold mb-3 text-blue-300">٢. اختر لعبة</h3>
+            <p class="text-gray-300">اختر الطيار، الألغام، أو استعد لتوقعات ركلات الجزاء.</p>
+          </div>
+          <div class="bg-gray-700 p-6 rounded-lg shadow-lg iraq-accent">
+            <h3 class="text-xl font-semibold mb-3 text-blue-300">٣. احصل على التوقعات</h3>
+            <p class="text-gray-300">استلم توقعات فورية عالية الدقة وزد أرباحك.</p>
           </div>
         </div>
-      </section>
+        <p class="text-center text-gray-400 text-sm mt-8">🇮🇶 مصمم خصيصاً للاعبين العراقيين – سريع، موثوق، وآمن.</p>
+      </div>
+    </section>
 
-      <footer class="text-center text-gray-500 text-sm py-6">
-        © 2025 تنبؤات الذكاء الاصطناعي. لا علاقة لنا بـ 1xBet. العب بمسؤولية.
-      </footer>
-    </div>
+    <!-- التذييل -->
+    <footer class="text-center text-gray-500 text-sm py-6 border-t border-gray-800">
+      <p>© 2025 المتنبئ بالذكاء الاصطناعي – خدمة مستقلة. غير تابعة لـ 1xBet. <span class="text-blue-400">العب بمسؤولية.</span></p>
+      <p class="mt-1">📍 العراق | جميع التوقعات لأغراض ترفيهية.</p>
+    </footer>
+  </div>
 
-    <script>
-      setTimeout(() => {
-        document.getElementById("loading").classList.add("hidden-screen");
-        document
-          .getElementById("mainContent")
-          .classList.remove("hidden-screen");
-      }, 3000);
+  <script>
+    // ---- شاشة التحميل ----
+    setTimeout(() => {
+      document.getElementById('loading').classList.add('hidden-screen');
+      document.getElementById('mainContent').classList.remove('hidden-screen');
+    }, 2800); // 2.8 ثانية
 
-      // Éléments
-      const startButton = document.getElementById("startButton");
-      const idInputSection = document.getElementById("idInputSection");
-      const submitIdBtn = document.getElementById("submitIdBtn");
-      const betIdInput = document.getElementById("betIdInput");
-      const inputError = document.getElementById("inputError");
-      const gameButtonsSection = document.getElementById("gameButtonsSection");
+    // ---- العناصر ----
+    const startButton = document.getElementById('startButton');
+    const idInputSection = document.getElementById('idInputSection');
+    const submitIdBtn = document.getElementById('submitIdBtn');
+    const betIdInput = document.getElementById('betIdInput');
+    const inputError = document.getElementById('inputError');
+    const gameButtonsSection = document.getElementById('gameButtonsSection');
 
-      // Afficher le champ de saisie au clic du bouton
-      startButton.addEventListener("click", () => {
-        startButton.classList.add("hidden");
-        idInputSection.classList.remove("hidden");
-      });
+    // ---- إظهار حقل الرقم ----
+    startButton.addEventListener('click', () => {
+      startButton.classList.add('hidden');
+      idInputSection.classList.remove('hidden');
+      betIdInput.focus();
+    });
 
-      // Logique d'envoi de l'ID
-      submitIdBtn.addEventListener("click", () => {
-        const value = betIdInput.value.trim();
-        const isValid = /^\d{6,}$/.test(value); // au moins 6 chiffres
+    // ---- منطق التحقق من الرقم ----
+    submitIdBtn.addEventListener('click', () => {
+      const value = betIdInput.value.trim();
+      // يقبل 6 أرقام على الأقل
+      const isValid = /^\d{6,}$/.test(value);
 
-        if (!isValid) {
-          inputError.classList.remove("hidden");
-        } else {
-          inputError.classList.add("hidden");
-          idInputSection.classList.add("hidden");
-          gameButtonsSection.classList.remove("hidden");
-        }
-      });
-    </script>
-  
+      if (!isValid) {
+        inputError.classList.remove('hidden');
+        betIdInput.classList.add('border-red-500');
+      } else {
+        inputError.classList.add('hidden');
+        betIdInput.classList.remove('border-red-500');
+        // إخفاء حقل الرقم وإظهار أزرار الألعاب
+        idInputSection.classList.add('hidden');
+        gameButtonsSection.classList.remove('hidden');
+        // تمرير سلس إلى الألعاب
+        gameButtonsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
 
+    // ---- مسح الخطأ عند الكتابة ----
+    betIdInput.addEventListener('input', () => {
+      if (inputError.classList.contains('hidden') === false) {
+        inputError.classList.add('hidden');
+        betIdInput.classList.remove('border-red-500');
+      }
+    });
 
-</body></html>
+    // ---- دعم مفتاح Enter ----
+    betIdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitIdBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
